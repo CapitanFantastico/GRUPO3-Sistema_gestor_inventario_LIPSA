@@ -1,12 +1,6 @@
 # Proceso, paso a paso
 
-Cada paso deja un resultado usable. Los pasos 3 a 5 se detallan en [02-eventos-comandos-y-agregados.md](02-eventos-comandos-y-agregados.md). Del 6 al 10, cada uno tiene su archivo.
-
-## Paso 1. Exploración caótica de eventos
-
-Se nombran hechos que el negocio ya no puede deshacer, en pasado, sin pensar todavía en pantallas.
-
-Resultado del tablero:
+## Paso 6. Exploración de eventos
 
 - `SesionIniciada`
 - `SesionCerrada`
@@ -39,8 +33,6 @@ Hot spots marcados en este paso:
 - Operar referencias de un cliente con la sesión apuntando a otro.
 
 ## Paso 2. Línea de tiempo
-
-Se ordenan los eventos en tres narrativas. No son tres sistemas: son tres historias del mismo día de bodega.
 
 ### Narrativa A. Entrar y preparar el turno
 
@@ -133,4 +125,3 @@ El agregado es quien puede decir que no.
 - El log de la aplicación.
 - `mysqldump`, invocado a mano por `backup:run`. En esta versión no hay calendario ni subida a Google Drive.
 
-El paso 6 empieza en [03-bounded-contexts.md](03-bounded-contexts.md).
