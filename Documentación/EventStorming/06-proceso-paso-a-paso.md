@@ -1,6 +1,6 @@
 # Proceso, paso a paso
 
-## Paso 6. Exploración de eventos
+## Exploración de eventos
 
 - `SesionIniciada`
 - `SesionCerrada`
