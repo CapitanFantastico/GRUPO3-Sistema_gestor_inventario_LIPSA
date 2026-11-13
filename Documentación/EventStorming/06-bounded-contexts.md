@@ -1,4 +1,4 @@
-# Paso 6. Bounded contexts
+# Bounded contexts
 
 ## Contextos
 
