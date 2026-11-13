@@ -4,7 +4,7 @@ Cada servicio es dueño de sus tablas. Los otros guardan identificadores, no cop
 
 El detalle de cliente (sucursal, ciudad, dirección) no se modela: el documento base lo excluye. La salida sí existe, porque confirmar un predespacho la registra.
 
-## `svc-identidad`
+## `Lipsa-auth`
 
 ### Cuenta
 
@@ -21,25 +21,7 @@ El detalle de cliente (sucursal, ciudad, dirección) no se modela: el documento 
 | contrasena | Cifrada, mínimo 8 caracteres, confirmada en el alta |
 | rol | `user` o `admin` cuando lo asigna un administrador |
 
-### Sesion
-
-Estado de servidor. Guarda la cuenta autenticada y, cuando el catálogo lo confirma, el `cliente_id` elegido. Al cerrar, la sesión y el token CSRF dejan de valer.
-
-## `svc-clientes`
-
-### Cliente
-
-| Campo | Regla |
-| --- | --- |
-| id | Identificador |
-| nombre | Obligatorio, único, hasta 255 caracteres |
-| nit | Obligatorio, único |
-
-No guarda stock ni predespachos.
-
-## `svc-bodega`
-
-### BillOfLading
+## `Lipsa-catalog`
 
 | Campo | Regla |
 | --- | --- |
@@ -48,9 +30,7 @@ No guarda stock ni predespachos.
 | numero_bl | Si no existe para el cliente, se abre. Si existe, se reutiliza |
 | creado_en | Fecha de creación. El FIFO de despacho ordena por esta fecha |
 
-Borrar el cliente, avisado por `svc-clientes`, elimina sus BL y los productos de esos BL.
-
-### Referencia
+## `Lipsa-inventory`
 
 | Campo | Regla |
 | --- | --- |
@@ -64,14 +44,7 @@ Borrar el cliente, avisado por `svc-clientes`, elimina sus BL y los productos de
 
 La misma referencia puede existir en BL distintos. “Ya existe” significa la misma referencia en el mismo BL.
 
-### Inventario
-
-| Campo | Regla |
-| --- | --- |
-| referencia_id | Una existencia por referencia |
-| stock_actual | Fuente del número que ve el operador |
-
-### Entrada
+## `Lipsa-import`
 
 | Campo | Regla |
 | --- | --- |
@@ -81,7 +54,7 @@ La misma referencia puede existir en BL distintos. “Ya existe” significa la 
 | usuario_id | Quién importó |
 | observaciones | “Importación realizada por” y el nombre |
 
-### Salida
+## `Lipsa-audit`
 
 | Campo | Regla |
 | --- | --- |
@@ -92,17 +65,7 @@ La misma referencia puede existir en BL distintos. “Ya existe” significa la 
 | observaciones | Identifican a quien confirmó |
 | predespacho_id | El despacho que la originó |
 
-### LoteDePredespacho
-
-| Campo | Regla |
-| --- | --- |
-| id | Identificador |
-| consecutivo | `PRE-` y cuatro dígitos, siguiente al último |
-| cliente_id | Dueño del lote |
-
-No se crea si ninguna fila del Excel es válida.
-
-### Predespacho
+## `Lipsa-notifications`
 
 | Campo | Regla |
 | --- | --- |
@@ -114,11 +77,7 @@ No se crea si ninguna fila del Excel es válida.
 | estado | `Pendiente`, `Confirmado` o `Cancelado`. Nace pendiente |
 | observaciones | En la cancelación: “Cancelado por” y el nombre |
 
-## Lecturas, sin tablas de decisión
-
-La pantalla de movimientos no es otra entidad. Une entradas y salidas del `cliente_id`, ordena por fecha descendente y pagina de 5. La de referencias pagina de 5 y ordena por el código. La de predespachos filtra `Pendiente`.
-
-## Excel de entrada, no persistido como archivo de negocio
+## `Lipsa-reports`
 
 | Archivo | Columnas que importan |
 | --- | --- |
