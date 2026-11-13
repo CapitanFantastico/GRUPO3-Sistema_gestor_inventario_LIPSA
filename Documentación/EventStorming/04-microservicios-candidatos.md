@@ -1,39 +1,15 @@
 # Paso 7. Microservicios candidatos
 
-El commit `c6dd44a` no está partido en microservicios. Esta lista dice qué podría desplegarse aparte y qué no conviene separar en el primer corte.
+Los microservicios candidatos son posibles servicios independientes que agrupan responsabilidades relacionadas. La guía de arquitectura de LIPSA propone los siguientes servicios:
 
 ## Candidatos
 
-| Candidato | Contextos que carga | ¿Separarlo ya? | Por qué |
-| --- | --- | --- | --- |
-| `svc-identidad` | Identidad y acceso | Sí | Cambia por cuentas y roles, no por el Excel de bodega. Publica “esta sesión eligió este cliente”. |
-| `svc-clientes` | Catálogo de clientes | Sí | El alta de nombre y NIT no necesita el stock. El borrado sí avisa a bodega. |
-| `svc-bodega` | Bodega + Despacho + Lectura operativa | Sí, como un solo servicio | Confirmar, descontar FIFO y registrar la salida son una transacción (RF-52, RNF-10, RNF-12). Partirlos obliga a un saga para no dejar stock a medias. |
-| `svc-despacho` | Solo Despacho | Candidato posterior | Solo cuando el volumen de pedidos lo justifique y exista una saga con compensación. Hoy el stock vive en bodega. |
-| `svc-lectura` | Lectura operativa | Candidato posterior | Las listas de 5 registros no justifican otra base. Puede ser un módulo de consulta dentro de `svc-bodega`. |
-| `worker-excel` | Importación de productos y de predespachos | Candidato posterior | El botón “Importando...” hoy espera la misma petición. Un worker ayuda si los archivos crecen; la regla de negocio sigue en bodega. |
-| `job-respaldo` | `backup:run` | No es un microservicio de negocio | Es un comando operativo manual. No tiene lenguaje de dominio ni API de usuario. |
-
-## Corte recomendado
-
-Tres servicios desplegables y la aplicación web como cliente:
-
-1. `svc-identidad`
-2. `svc-clientes`
-3. `svc-bodega`, dueño de BL, referencias, inventario, entradas, salidas, lotes y predespachos
-
-La web no habla con tres bases. Habla con los tres servicios. `svc-bodega` resuelve solo lo que pertenece al `clienteId` que la sesión le pasa.
-
-## Qué no se extrae
-
-- Un servicio de “historial” o de “dashboard”: están fuera del documento base.
-- Un servicio de “detalle de cliente”: también está fuera.
-- Un servicio de “recuperación de contraseña”: no forma parte de esta versión.
-
-## Regla para aceptar un nuevo corte
-
-Se separa un candidato de `svc-bodega` solo si se puede responder, sin stock a medias:
-
-- ¿Qué pasa si el despacho confirma y el descuento no llega?
-- ¿Quién revierte la salida?
-- ¿El operador sigue viendo un solo resultado de éxito o error?
+| Candidato | Se encarga de | Justificación |
+| --- | --- | --- |
+| `lipsa-auth ` | Identidad y acceso | Gestiona el acceso al sistema, credenciales, usuarios, roles y permisos. Su responsabilidad es validar que las personas puedan realizar únicamente las operaciones autorizadas. |
+| `lipsa-catalog ` | Catálogo | Administra la información descriptiva de productos, referencias, categorías, unidades de medida y datos relacionados del catálogo. |
+| `lipsa-inventory ` | Bodega + Despacho + Lectura operativa | Controla las cantidades disponibles y registra entradas, salidas y ajustes. Debe mantener la consistencia de las operaciones y evitar existencias negativas. |
+| `lipsa-import ` | Validación de datos | Gestiona plantillas y cargas masivas mediante Excel, valida los datos y delega las operaciones correspondientes a catálogo o inventario. |
+| `lipsa-reports ` | Lectura operativa | Se encarga de las consultas y generación de reportes. La guía contempla un modelo de lectura para apoyar estas consultas y la generación de archivos Excel. |
+| `lipsa-audit ` | Mensajería y eventos | Registra eventos relevantes de los demás servicios para permitir la trazabilidad. La guía lo presenta como un servicio recomendado. |
+| `lipsa-notifications ` | Mensajería y eventos | Gestiona alertas derivadas de eventos del sistema. La guía lo contempla como una incorporación posterior. |
