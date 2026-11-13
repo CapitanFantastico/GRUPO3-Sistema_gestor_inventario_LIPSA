@@ -1,4 +1,4 @@
-# Paso 8. Modelado de datos
+# Modelado de datos
 
 Cada servicio es dueño de sus tablas. Los otros guardan identificadores, no copian columnas para decidir.
 
