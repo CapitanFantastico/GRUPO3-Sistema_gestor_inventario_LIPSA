@@ -1,80 +1,116 @@
-# Paso 6. Bounded contexts
-
-Un bounded context es un límite donde una palabra tiene un solo significado. En SICALP la misma palabra “cliente” casi se parte en dos, y “stock” no puede partirse de “despacho” sin perder la transacción.
+# Bounded contexts
 
 ## Contextos
 
-### Identidad y acceso
+### 1. Gestión de usuarios y autenticación
 
-**Lenguaje.** Cuenta, correo, contraseña, rol Usuario, rol Admin, sesión, token CSRF.
+Se encarga de controlar el acceso al sistema y administrar usuarios, roles y permisos.
 
-**Decisiones.** Quién entra, quién puede registrar cuentas, quién no puede borrarse.
+•	Inicio y cierre de sesión.
 
-**No decide.** Qué mercancía hay ni de qué empresa es el inventario del turno.
+•	Validación de credenciales.
 
-### Catálogo de clientes
+•	Administración de usuarios.
 
-**Lenguaje.** Cliente, nombre, NIT.
+•	Gestión de roles y permisos.
 
-**Decisiones.** Alta con nombre y NIT únicos. Borrar el cliente implica borrar sus BL y los productos de esos BL: ese efecto cruza hacia bodega y por eso el borrado no es un detalle local inocente.
+•	Control de sesiones y tokens.
 
-**No decide.** El stock ni el estado de un predespacho.
 
-La selección del cliente en la sesión es un hecho de colaboración: la escribe Identidad (es estado de sesión) con el identificador que publica Catálogo.
+### 2. Gestión de clientes
 
-### Bodega
+Administra los clientes registrados y permite asociar las operaciones al cliente seleccionado.
 
-**Lenguaje.** BL, referencia, unidad, categoría, ubicación, inventario, entrada, salida, stock.
+•	Registrar, consultar y seleccionar clientes.
 
-**Decisiones.** Crear o reutilizar BL, ingresar referencia, aceptar o rechazar una suma, ubicar, y mantener stock igual a inventario.
+•	Administrar la información del cliente.
 
-**No decide.** Si la cuenta puede administrar usuarios.
+•	Mantener el aislamiento de la información por cliente.
 
-### Despacho
 
-**Lenguaje.** Lote, consecutivo `PRE-`, predespacho, pendiente, confirmado, cancelado, cantidad solicitada, reparto por BL, FIFO.
+### 3. Gestión del catálogo de productos
 
-**Decisiones.** Qué filas del Excel nacen pendientes, si el stock alcanza, en qué orden se gastan los BL, y si el estado puede cambiar.
+Administra la información descriptiva de los productos que forman parte del inventario.
+•	Registrar y editar productos o referencias.
+•	Activar o desactivar productos.
+•	Administrar categorías y unidades de medida.
+•	Administrar datos de catálogo y ubicaciones relacionadas.
 
-**No decide.** El alta de usuarios ni el NIT.
 
-Despacho no tiene una copia propia del stock. Pide el descuento a Bodega dentro de la misma operación de confirmar. Por eso, en el corte recomendado, Bodega y Despacho se despliegan juntos aunque aquí sean dos lenguajes.
+### 4. Gestión de inventario y movimientos
 
-### Lectura operativa
+Controla las existencias y registra las operaciones que modifican las cantidades disponibles.
 
-**Lenguaje.** Página de cinco, filtro, fecha más reciente primero, movimientos.
+•	Registrar entradas, salidas y ajustes.
 
-**Decisiones.** Ninguna de negocio. Proyecta entradas y salidas, referencias y pendientes.
+•	Consultar existencias e historial de movimientos.
 
-**No decide.** No confirma ni cancela.
+•	Evitar que el stock sea negativo.
 
-## Mapa de contextos
+•	Mantener trazabilidad y consistencia transaccional.
 
-```mermaid
-flowchart LR
-  identidad[Identidad y acceso]
-  catalogo[Catálogo de clientes]
-  bodega[Bodega]
-  despacho[Despacho]
-  lectura[Lectura operativa]
+•	Considerar reglas de descuento FIFO cuando apliquen al flujo de predespacho documentado.
 
-  identidad -->|id de sesión| catalogo
-  catalogo -->|cliente en sesión| bodega
-  catalogo -->|cliente en sesión| despacho
-  bodega -->|stock y BL| despacho
-  despacho -->|salida confirmada| bodega
-  bodega -->|entradas| lectura
-  despacho -->|salidas y pendientes| lectura
-```
 
-La flecha doble entre Bodega y Despacho es el punto rojo del tablero: confirmar, descontar y registrar la salida ocurren o no ocurren juntos.
+### 5. Gestión de importaciones
 
-## Relaciones
+Procesa cargas masivas de información mediante archivos Excel.
 
-| De | A | Tipo | Qué cruza |
-| --- | --- | --- | --- |
-| Identidad | Catálogo | Cliente-proveedor | La sesión solo selecciona un id que el catálogo reconoce |
-| Catálogo | Bodega | Cliente-proveedor | El BL nace amarrado a un cliente |
-| Bodega | Despacho | Asociación | El mismo stock y los mismos BL; una transacción al confirmar |
-| Bodega | Lectura | Conformista | La lectura muestra lo que bodega ya guardó |
-| Despacho | Lectura | Conformista | La lectura muestra pendientes y salidas ya decididas |
+•	Gestionar plantillas de Excel.
+
+•	Recibir y validar datos importados.
+
+•	Identificar filas o formatos inválidos.
+
+•	Delegar el procesamiento al catálogo o inventario.
+
+
+### 6. Gestión de reportes
+
+Permite consultar y generar información consolidada del inventario y sus operaciones.
+
+•	Consultar inventario y movimientos.
+
+•	Generar reportes y consultas de Kardex cuando corresponda.
+
+•	Identificar productos con stock bajo.
+
+•	Generar reportes en Excel.
+
+
+
+### 7. Gestión de auditoría
+
+Conserva el registro de operaciones y eventos importantes generados por los servicios.
+
+•	Registrar quién realizó una operación y cuándo.
+
+•	Conservar eventos de cambios y acciones.
+
+•	Permitir consultar registros de auditoría.
+
+•	Apoyar la trazabilidad del sistema.
+
+
+### 8. Gestión de notificaciones y alertas
+
+Contexto planteado para una etapa posterior, encargado de informar sobre eventos importantes.
+
+•	Notificar situaciones como stock bajo.
+
+•	Informar sobre importaciones fallidas u otros eventos relevantes.
+
+•	Gestionar el estado de las notificaciones.
+
+
+
+
+
+
+
+
+
+
+
+
+
