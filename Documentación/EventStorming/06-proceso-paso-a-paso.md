@@ -123,5 +123,5 @@ El agregado es quien puede decir que no.
 - El navegador.
 - El archivo Excel (`.xlsx`, `.xls`) y sus dos plantillas.
 - El log de la aplicación.
-- `mysqldump`, invocado a mano por `backup:run`. En esta versión no hay calendario ni subida a Google Drive.
+- `mysqldump`, invocado a mano por `backup:run'.
 
