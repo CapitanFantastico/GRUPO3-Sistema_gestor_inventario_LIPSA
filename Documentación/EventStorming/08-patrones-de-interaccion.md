@@ -1,4 +1,4 @@
-# Paso 9. Patrones de interacción
+# Patrones de interacción
 
 Cómo se hablan la web y los tres servicios del corte recomendado. El patrón sale de la regla de negocio, no de una preferencia técnica.
 
