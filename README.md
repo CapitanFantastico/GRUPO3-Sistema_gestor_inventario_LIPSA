@@ -33,7 +33,3 @@ Esta carpeta no describe el sistema actual de producción. Describe esa versión
 | E06 Movimientos | HU-12, HU-13 | JS-12, JS-13 | CA-12, CA-13 | RF-33 a RF-38, RNF-13, RNF-20 |
 | E07 Predespachos | HU-14, HU-15, HU-16, HU-17 | JS-14 a JS-17 | CA-14 a CA-17 | RF-39 a RF-53, RNF-09 a RNF-12, RNF-14, RNF-18 |
 | E08 Navegación y operación | HU-18 | JS-18 | CA-18, CA-RNF | RF-54, RF-55, RNF-15, RNF-16, RNF-21, RNF-23 |
-
-## Cómo se construyó el event storming
-
-No hubo un taller presencial. Los eventos, comandos, agregados y contextos se reconstruyeron desde el documento de requerimientos, en el orden de un event storming de big picture y luego de diseño.
