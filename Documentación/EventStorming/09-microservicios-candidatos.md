@@ -11,5 +11,4 @@ Los microservicios candidatos son posibles servicios independientes que agrupan 
 | `lipsa-inventory ` | Bodega + Despacho + Lectura operativa | Controla las cantidades disponibles y registra entradas, salidas y ajustes. Debe mantener la consistencia de las operaciones y evitar existencias negativas. |
 | `lipsa-import ` | Validación de datos | Gestiona plantillas y cargas masivas mediante Excel, valida los datos y delega las operaciones correspondientes a catálogo o inventario. |
 | `lipsa-reports ` | Lectura operativa | Se encarga de las consultas y generación de reportes. La guía contempla un modelo de lectura para apoyar estas consultas y la generación de archivos Excel. |
-| `lipsa-audit ` | Mensajería y eventos | Registra eventos relevantes de los demás servicios para permitir la trazabilidad. La guía lo presenta como un servicio recomendado. |
-| `lipsa-notifications ` | Mensajería y eventos | Gestiona alertas derivadas de eventos del sistema. La guía lo contempla como una incorporación posterior. |
+| `lipsa-audit ` | Mensajería y eventos | Registra eventos relevantes de los demás servicios para permitir la trazabilidad. |
