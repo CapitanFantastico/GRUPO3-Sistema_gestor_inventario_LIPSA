@@ -1,4 +1,4 @@
-# Paso 7. Microservicios candidatos
+# Microservicios candidatos
 
 Los microservicios candidatos son posibles servicios independientes que agrupan responsabilidades relacionadas. La guía de arquitectura de LIPSA propone los siguientes servicios:
 
