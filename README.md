@@ -1,8 +1,4 @@
-# Documentación de SICALP Bodega
-
-Base: `REQUERIMIENTOS SOFTWARE DE GESTIÓN DE INVENTARIOS.md`, extraído del commit `c6dd44a6cf1f85cf3f471c7705db3980cd568559` (19 de junio de 2025).
-
-Esta carpeta no describe el sistema actual de producción. Describe esa versión, con el mismo alcance del documento base.
+# Gestor de inventario LIPSA
 
 ## Fuera de alcance
 
