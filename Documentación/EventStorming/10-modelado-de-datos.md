@@ -65,17 +65,6 @@ La misma referencia puede existir en BL distintos. “Ya existe” significa la 
 | observaciones | Identifican a quien confirmó |
 | predespacho_id | El despacho que la originó |
 
-## `Lipsa-notifications`
-
-| Campo | Regla |
-| --- | --- |
-| id | Identificador |
-| lote_id | Consecutivo al que pertenece |
-| cliente_id | El de la sesión al importar |
-| referencia_apuntada | El producto más antiguo de esa referencia |
-| cantidad_solicitada | `quantity` del Excel |
-| estado | `Pendiente`, `Confirmado` o `Cancelado`. Nace pendiente |
-| observaciones | En la cancelación: “Cancelado por” y el nombre |
 
 ## `Lipsa-reports`
 
