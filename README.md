@@ -1,4 +1,20 @@
-# Gestor de inventario LIPSA
+# Sistema gestor de inventario LIPSA
+
+## Integrantes
+
+Maicol Andrés Villada
+Camilo Hurtado García
+Juan Giraldo Martinez
+Juan Agudelo Guerrero
+Yancarlo Ospina Arias
+
+## Arquitectura prevista
+
+- RibbitMQ
+- PostgreSQL
+- React Typescript
+- Node.js
+- Prisma
 
 ## Fuera de alcance
 
